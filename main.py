@@ -1,60 +1,60 @@
 import pygame
 import sys
 
-# Инициализация Pygame
+# Ініціалізація Pygame
 pygame.init()
 
-# Константы
+# Константи
 WIDTH, HEIGHT = 800, 600
 CELL_SIZE = 40
 FPS = 60
 
-# Цвета
+# Кольори
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 BLUE = (50, 150, 255)
 GREEN = (50, 255, 50)
 RED = (255, 50, 50)
 GRAY = (100, 100, 100)
-BACKGROUND = (255, 100, 180)  # Яркий розово-малиновый фон
+BACKGROUND = (255, 100, 180)  # Яскравий рожево-малиновий фон
 
-# Создание окна
+# Створення вікна
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Лабиринт")
+pygame.display.set_caption("Лабіринт")
 clock = pygame.time.Clock()
 
-# Лабиринт (1 - стена, 0 - проход)
+# Лабіринт (1 - стіна, 0 - прохід)
 maze = [
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
     [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1],
     [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
     [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
-    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
     [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
-    [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+    [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1],
     [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1],
     [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
-    [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
-    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-    [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
+    [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+    [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 ]
 
-# Позиция игрока (в пикселях)
+# Позиція гравця (у пікселях)
 player_x = 1 * CELL_SIZE + CELL_SIZE // 2
 player_y = 1 * CELL_SIZE + CELL_SIZE // 2
-player_speed = 3  # Скорость движения в пикселях
+player_speed = 3  # Швидкість руху в пікселях
 
-# Позиция финиша
+# Позиція фініша
 finish_x, finish_y = 13, 13
 
-# Состояние игры
+# Стан гри
 game_won = False
 game_lost = False
 
-# Функция для рисования лабиринта
+# Функція для малювання лабіринту
 def draw_maze():
     for row in range(len(maze)):
         for col in range(len(maze[row])):
@@ -64,19 +64,19 @@ def draw_maze():
                 pygame.draw.rect(screen, GRAY, (x, y, CELL_SIZE, CELL_SIZE))
                 pygame.draw.rect(screen, BLACK, (x, y, CELL_SIZE, CELL_SIZE), 2)
 
-# Функция для рисования финиша
+# Функція для малювання фініша
 def draw_finish():
     x = finish_x * CELL_SIZE
     y = finish_y * CELL_SIZE
     pygame.draw.rect(screen, GREEN, (x + 5, y + 5, CELL_SIZE - 10, CELL_SIZE - 10))
 
-# Функция для рисования игрока
+# Функція для малювання гравця
 def draw_player():
     pygame.draw.circle(screen, BLUE, (int(player_x), int(player_y)), CELL_SIZE // 3)
 
-# Функция проверки столкновений с стенами
+# Функція перевірки зіткнень зі стінами
 def check_collision(x, y, radius):
-    # Проверяем все четыре точки вокруг круга
+    # Перевіряємо всі чотири точки навколо кола
     points = [
         (x - radius, y),
         (x + radius, y),
@@ -93,13 +93,13 @@ def check_collision(x, y, radius):
                 return True
     return False
 
-# Функция проверки победы
+# Функція перевірки перемоги
 def check_win():
     grid_x = int(player_x // CELL_SIZE)
     grid_y = int(player_y // CELL_SIZE)
     return grid_x == finish_x and grid_y == finish_y
 
-# Основной игровой цикл
+# Основний ігровий цикл
 running = True
 
 while running:
@@ -111,13 +111,13 @@ while running:
         
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_r and (game_won or game_lost):
-                # Перезапуск игры
+                # Перезапуск гри
                 player_x = 1 * CELL_SIZE + CELL_SIZE // 2
                 player_y = 1 * CELL_SIZE + CELL_SIZE // 2
                 game_won = False
                 game_lost = False
     
-    # Управление (работает при зажатии клавиш)
+    # Керування (працює при затисканні клавіш)
     if not game_won and not game_lost:
         keys = pygame.key.get_pressed()
         new_x, new_y = player_x, player_y
@@ -131,7 +131,7 @@ while running:
         if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
             new_x += player_speed
         
-        # Проверка столкновения
+        # Перевірка зіткнення
         radius = CELL_SIZE // 3
         if not check_collision(new_x, player_y, radius):
             player_x = new_x
@@ -143,41 +143,41 @@ while running:
         else:
             game_lost = True
         
-        # Проверка победы
+        # Перевірка перемоги
         if check_win():
             game_won = True
     
-    # Отрисовка
+    # Відображення
     screen.fill(BACKGROUND)
     draw_maze()
     draw_finish()
     draw_player()
     
-    # Отображение сообщения о победе
+    # Відображення повідомлення про перемогу
     if game_won:
         font = pygame.font.Font(None, 74)
-        text = font.render("ПОБЕДА!", True, GREEN)
+        text = font.render("ПЕРЕМОГА!", True, GREEN)
         text_rect = text.get_rect(center=(WIDTH // 2, HEIGHT // 2))
         pygame.draw.rect(screen, WHITE, text_rect.inflate(20, 20))
         pygame.draw.rect(screen, BLACK, text_rect.inflate(20, 20), 3)
         screen.blit(text, text_rect)
         
         font_small = pygame.font.Font(None, 36)
-        restart_text = font_small.render("Нажми R для перезапуска", True, BLACK)
+        restart_text = font_small.render("Натисни R для перезапуску", True, BLACK)
         restart_rect = restart_text.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 60))
         screen.blit(restart_text, restart_rect)
     
-    # Отображение сообщения о проигрыше
+    # Відображення повідомлення про програш
     if game_lost:
         font = pygame.font.Font(None, 74)
-        text = font.render("ПРОИГРЫШ!", True, RED)
+        text = font.render("ПРОГРАШ!", True, RED)
         text_rect = text.get_rect(center=(WIDTH // 2, HEIGHT // 2))
         pygame.draw.rect(screen, WHITE, text_rect.inflate(20, 20))
         pygame.draw.rect(screen, BLACK, text_rect.inflate(20, 20), 3)
         screen.blit(text, text_rect)
         
         font_small = pygame.font.Font(None, 36)
-        restart_text = font_small.render("Нажми R для перезапуска", True, BLACK)
+        restart_text = font_small.render("Натисни R для перезапуску", True, BLACK)
         restart_rect = restart_text.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 60))
         screen.blit(restart_text, restart_rect)
     
